@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GYM24 — Европейская Фитнес Сеть</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #0a0a0a; color: white; }
+
+        /* NAVBAR */
+        nav {
+            position: fixed; top: 0; width: 100%; background: rgba(0,0,0,0.95);
+            padding: 15px 60px; display: flex; justify-content: space-between;
+            align-items: center; z-index: 1000; border-bottom: 3px solid #ffcc00;
+        }
+        .logo { font-size: 28px; font-weight: 900; color: white; letter-spacing: 3px; }
+        .logo span { color: #ffcc00; }
+        .nav-links { display: flex; gap: 30px; align-items: center; }
+        .nav-links a { color: #ccc; text-decoration: none; font-size: 13px; letter-spacing: 1px; transition: color 0.3s; }
+        .nav-links a:hover { color: #ffcc00; }
+        .btn-nav { background: #ffcc00; color: #000 !important; padding: 10px 25px; border-radius: 30px; font-weight: 700; }
+        .btn-nav:hover { background: #e6b800; }
+
+        /* HERO */
+        .hero {
+            height: 100vh; position: relative; overflow: hidden;
+            display: flex; align-items: center; background: #0a0a0a;
+        }
+        .hero-bg {
+            position: absolute; width: 100%; height: 100%; object-fit: cover; opacity: 0.3;
+        }
+        .hero-content { position: relative; z-index: 1; padding: 0 60px; max-width: 700px; }
+        .hero-tag { font-size: 12px; letter-spacing: 4px; color: #ffcc00; margin-bottom: 20px; }
+        .hero-content h1 { font-size: 72px; font-weight: 900; line-height: 1; margin-bottom: 20px; text-transform: uppercase; }
+        .hero-content h1 span { color: #ffcc00; }
+        .hero-content p { color: #aaa; font-size: 16px; line-height: 1.8; margin-bottom: 40px; max-width: 500px; }
+        .hero-buttons { display: flex; gap: 15px; flex-wrap: wrap; }
+        .btn-yellow { padding: 16px 35px; background: #ffcc00; color: #000; text-decoration: none; font-size: 13px; letter-spacing: 2px; font-weight: bold; border-radius: 4px; transition: all 0.3s; }
+        .btn-yellow:hover { background: #e6b800; transform: scale(1.05); }
+        .btn-outline { padding: 16px 35px; border: 2px solid #ffcc00; color: white; text-decoration: none; font-size: 13px; letter-spacing: 2px; border-radius: 4px; transition: all 0.3s; }
+        .btn-outline:hover { background: #ffcc00; color: #000; }
+        .hero-stats { display: flex; gap: 60px; margin-top: 50px; }
+        .stat-num { font-size: 36px; font-weight: 900; color: #ffcc00; }
+        .stat-label { font-size: 11px; letter-spacing: 2px; color: #aaa; margin-top: 5px; }
+
+        /* ADVANTAGES */
+        .advantages { padding: 100px 60px; background: #111; }
+        .section-title { text-align: center; margin-bottom: 70px; }
+        .section-title h2 { font-size: 42px; font-weight: 900; text-transform: uppercase; margin-bottom: 10px; }
+        .section-title h2 span { color: #ffcc00; }
+        .section-title p { color: #666; letter-spacing: 3px; font-size: 12px; }
+        .adv-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+        .adv-card { background: #1a1a1a; padding: 40px 30px; border-radius: 8px; text-align: center; border: 1px solid #333; transition: all 0.3s; }
+        .adv-card:hover { border-color: #ffcc00; transform: translateY(-10px); }
+        .adv-card .icon { font-size: 50px; margin-bottom: 20px; }
+        .adv-card h3 { font-size: 18px; font-weight: 700; margin-bottom: 10px; color: #ffcc00; }
+        .adv-card p { color: #999; font-size: 14px; line-height: 1.6; }
+
+        /* MEMBERSHIPS */
+        .memberships { padding: 100px 60px; background: #0a0a0a; }
+        .membership-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; max-width: 1200px; margin: 0 auto; }
+        .membership-card { background: #111; border: 2px solid #222; border-radius: 12px; padding: 40px 30px; text-align: center; transition: all 0.3s; }
+        .membership-card:hover { border-color: #ffcc00; transform: translateY(-5px); }
+        .membership-card.popular { border-color: #ffcc00; }
+        .popular-badge { background: #ffcc00; color: #000; font-size: 10px; padding: 4px 15px; border-radius: 20px; letter-spacing: 2px; display: inline-block; margin-bottom: 15px; font-weight: 700; }
+        .membership-price { font-size: 48px; font-weight: 900; color: #ffcc00; }
+        .membership-price .currency { font-size: 20px; vertical-align: top; }
+        .membership-price .period { font-size: 14px; color: #666; }
+        .membership-name { font-size: 14px; color: #aaa; margin: 10px 0 20px; text-transform: uppercase; letter-spacing: 2px; }
+        .membership-features { list-style: none; margin: 25px 0; }
+        .membership-features li { color: #888; font-size: 13px; padding: 8px 0; border-bottom: 1px solid #1a1a1a; }
+        .membership-features li:last-child { border-bottom: none; }
+        .btn-member { display: inline-block; padding: 12px 40px; background: #ffcc00; color: #000; text-decoration: none; font-size: 13px; letter-spacing: 2px; font-weight: 700; border-radius: 4px; transition: all 0.3s; margin-top: 10px; }
+        .btn-member:hover { background: #e6b800; transform: scale(1.05); }
+        .btn-member.outline { background: transparent; border: 2px solid #ffcc00; color: #ffcc00; }
+        .btn-member.outline:hover { background: #ffcc00; color: #000; }
+
+        /* TRAINER MEMBERSHIPS */
+        .trainer-section { padding: 100px 60px; background: #111; }
+        .trainer-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 30px; max-width: 1000px; margin: 0 auto; }
+        .trainer-card { background: #1a1a1a; padding: 40px; border-radius: 12px; border: 2px solid #222; text-align: center; transition: all 0.3s; }
+        .trainer-card:hover { border-color: #ffcc00; }
+        .trainer-card h3 { color: #ffcc00; font-size: 22px; margin-bottom: 10px; }
+        .trainer-card .price { font-size: 36px; color: #ffcc00; font-weight: 900; }
+        .trainer-card p { color: #999; margin: 15px 0; }
+
+        /* GALLERY */
+        .gallery { padding: 100px 60px; background: #0a0a0a; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1200px; margin: 0 auto; }
+        .gallery-item { position: relative; overflow: hidden; border-radius: 8px; height: 250px; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-item .overlay { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.7); padding: 15px; text-align: center; }
+        .gallery-item .overlay h4 { color: #ffcc00; font-size: 16px; }
+
+        /* REVIEWS */
+        .reviews { padding: 100px 60px; background: #111; text-align: center; }
+        .review-grid { display: flex; justify-content: center; gap: 60px; flex-wrap: wrap; margin-top: 50px; }
+        .review-item { }
+        .review-item .score { font-size: 48px; font-weight: 900; color: #ffcc00; }
+        .review-item .stars { color: #ffcc00; font-size: 30px; }
+        .review-item p { color: #888; margin-top: 10px; }
+
+        /* CTA */
+        .cta { padding: 80px 60px; background: #111; border-top: 3px solid #ffcc00; border-bottom: 3px solid #ffcc00; }
+        .cta-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; max-width: 1000px; margin: 0 auto; }
+        .cta-card { background: #1a1a1a; padding: 40px; border-radius: 12px; border: 1px solid #333; text-align: center; transition: all 0.3s; }
+        .cta-card:hover { border-color: #ffcc00; }
+        .cta-card h3 { color: #ffcc00; font-size: 20px; margin-bottom: 15px; }
+        .cta-card p { color: #999; margin-bottom: 20px; }
+
+        /* APP */
+        .app-section { padding: 80px 60px; background: #0a0a0a; text-align: center; }
+        .app-section h2 span { color: #ffcc00; }
+        .app-section p { color: #999; margin: 20px 0; }
+
+        /* FOOTER */
+        footer { padding: 60px; background: #050505; border-top: 3px solid #ffcc00; }
+        .footer-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
+        .footer-col h4 { font-size: 14px; letter-spacing: 2px; color: #ffcc00; margin-bottom: 20px; }
+        .footer-col p, .footer-col a { color: #666; font-size: 13px; line-height: 2; text-decoration: none; display: block; }
+        .footer-col a:hover { color: #ffcc00; }
+        .footer-bottom { margin-top: 60px; padding-top: 30px; border-top: 1px solid #1a1a1a; text-align: center; }
+        .footer-bottom p { color: #444; font-size: 12px; }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .adv-grid { grid-template-columns: repeat(2, 1fr); }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: repeat(2, 1fr); }
+            .trainer-grid { grid-template-columns: 1fr; }
+            .cta-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 768px) {
+            nav { padding: 15px 20px; flex-direction: column; gap: 10px; }
+            .nav-links { gap: 15px; flex-wrap: wrap; justify-content: center; }
+            .hero-content { padding: 0 20px; }
+            .hero-content h1 { font-size: 40px; }
+            .hero-stats { flex-direction: column; gap: 20px; }
+            .advantages { padding: 60px 20px; }
+            .memberships { padding: 60px 20px; }
+            .gallery { padding: 60px 20px; }
+            .gallery-grid { grid-template-columns: 1fr; }
+            .reviews { padding: 60px 20px; }
+            .cta { padding: 60px 20px; }
+            .app-section { padding: 60px 20px; }
+            footer { padding: 40px 20px; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .adv-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo">GYM24 <span>EUROPE</span></div>
+        <div class="nav-links">
+            <a href="#">ГЛАВНАЯ</a>
+            <a href="#advantages">ПРЕИМУЩЕСТВА</a>
+            <a href="#pricing">АБОНЕМЕНТЫ</a>
+            <a href="#gallery">ГАЛЕРЕЯ</a>
+            <a href="#contacts">КОНТАКТЫ</a>
+            <a href="#" class="btn-nav">СКАЧАТЬ APP</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <img src="images/gym1.jpg" alt="GYM24" class="hero-bg">
+        <div class="hero-content">
+            <div class="hero-tag">GYM24 — ЕВРОПЕЙСКАЯ ФИТНЕС СЕТЬ</div>
+            <h1>Стань <span>Сильнее</span> Каждый День</h1>
+            <p>Клубы до 1500 м² без очередей на тренажеры. Работаем 24/7. Профессиональные тренеры и доступные цены.</p>
+            <div class="hero-buttons">
+                <a href="#pricing" class="btn-yellow">ВЫБРАТЬ АБОНЕМЕНТ</a>
+                <a href="#advantages" class="btn-outline">УЗНАТЬ БОЛЬШЕ</a>
+            </div>
+            <div class="hero-stats">
+                <div>
+                    <div class="stat-num">1500+</div>
+                    <div class="stat-label">М² ПЛОЩАДЬ</div>
+                </div>
+                <div>
+                    <div class="stat-num">24/7</div>
+                    <div class="stat-label">РАБОТАЕМ</div>
+                </div>
+                <div>
+                    <div class="stat-num">6+</div>
+                    <div class="stat-label">КЛУБОВ</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ADVANTAGES -->
+    <section id="advantages" class="advantages">
+        <div class="section-title">
+            <h2>Преимущества <span>Клубов GYM24</span></h2>
+            <p>ПОЧЕМУ ВЫБИРАЮТ НАС</p>
+        </div>
+        <div class="adv-grid">
+            <div class="adv-card">
+                <div class="icon">💪</div>
+                <h3>БЕЗЛИМИТ ОТ 69 РУБ</h3>
+                <p>Доступные цены для всех. Начни тренироваться уже сегодня!</p>
+            </div>
+            <div class="adv-card">
+                <div class="icon">🏋️</div>
+                <h3>КЛУБЫ ДО 1500 М²</h3>
+                <p>Просторные залы без очередей на тренажеры. Комфорт в каждой тренировке.</p>
+            </div>
+            <div class="adv-card">
+                <div class="icon">🕐</div>
+                <h3>РАБОТАЕМ 24/7</h3>
+                <p>Тренируйся в любое удобное время. Круглосуточный доступ.</p>
+            </div>
+            <div class="adv-card">
+                <div class="icon">👨‍🏫</div>
+                <h3>ТРЕНЕР ОТ 149 РУБ</h3>
+                <p>Абонементы с профессиональным тренером. Индивидуальный подход.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- MEMBERSHIPS -->
+    <section id="pricing" class="memberships">
+        <div class="section-title">
+            <h2>Выберите Свой <span>Абонемент</span></h2>
+            <p>ПОДПИСКА*</p>
+        </div>
+        <div class="membership-grid">
+            <div class="membership-card popular">
+                <div class="popular-badge">ПОПУЛЯРНЫЙ</div>
+                <div class="membership-price"><span class="currency">€</span>99</div>
+                <div class="membership-name">ПОДПИСКА 24/7</div>
+                <ul class="membership-features">
+                    <li>✅ Посещение 24/7</li>
+                    <li>✅ Абонемент в 6 клубов GYM24</li>
+                    <li>✅ Без ограничений</li>
+                </ul>
+                <a href="#" class="btn-member">КУПИТЬ</a>
+            </div>
+
+            <div class="membership-card">
+                <div class="membership-price"><span class="currency">€</span>0</div>
+                <div class="membership-name">ПРОБНОЕ ПОСЕЩЕНИЕ</div>
+                <ul class="membership-features">
+                    <li>✅ Посещение с 8:00 до 14:00</li>
+                    <li>✅ Для новых клиентов</li>
+                    <li>✅ Бесплатно</li>
+                </ul>
+                <a href="#" class="btn-member outline">ПРОБОВАТЬ БЕСПЛАТНО</a>
+            </div>
+
+            <div class="membership-card">
+                <div class="membership-price"><span class="currency">€</span>69</div>
+                <div class="membership-name">FREE TIME</div>
+                <ul class="membership-features">
+                    <li>✅ Вход с 14:00 до 16:00</li>
+                    <li>✅ Без приостановки</li>
+                    <li>✅ Абонемент в GYM24</li>
+                </ul>
+                <a href="#" class="btn-member outline">КУПИТЬ</a>
+            </div>
+
+            <div class="membership-card">
+                <div class="membership-price"><span class="currency">€</span>89</div>
+                <div class="membership-name">1 МЕСЯЦ (0:00-14:00)</div>
+                <ul class="membership-features">
+                    <li>✅ Время входа 0:00-14:00</li>
+                    <li>✅ Абонемент в GYM24</li>
+                </ul>
+                <a href="#" class="btn-member outline">КУПИТЬ</a>
+            </div>
+
+            <div class="membership-card">
+                <div class="membership-price"><span class="currency">€</span>129</div>
+                <div class="membership-name">1 МЕСЯЦ 24/7</div>
+                <ul class="membership-features">
+                    <li>✅ Посещение без ограничений</li>
+                    <li>✅ Абонемент в GYM24</li>
+                </ul>
+                <a href="#" class="btn-member outline">КУПИТЬ</a>
+            </div>
+
+            <div class="membership-card">
+                <div class="membership-price"><span class="currency">€</span>110</div>
+                <div class="membership-name">3 МЕСЯЦА 24/7</div>
+                <ul class="membership-features">
+                    <li>✅ Стоимость — 329 руб</li>
+                    <li>✅ Посещение без ограничений</li>
+                    <li>✅ Приостановка — 7 дней</li>
+                </ul>
+                <a href="#" class="btn-member outline">КУПИТЬ</a>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="#" class="btn-yellow" style="padding: 16px 50px;">СМОТРЕТЬ ВСЕ АБОНЕМЕНТЫ</a>
+        </div>
+    </section>
+
+    <!-- TRAINER MEMBERSHIPS -->
+    <section class="trainer-section">
+        <div class="section-title">
+            <h2>Абонементы с <span>Тренером</span></h2>
+            <p>САМЫЕ ДОСТУПНЫЕ ФОРМАТЫ ТРЕНИРОВОК С ТРЕНЕРОМ</p>
+        </div>
+        <div class="trainer-grid">
+            <div class="trainer-card">
+                <h3>🏋️ Я В ФОРМЕ</h3>
+                <p>Занятия с тренером в мини-группе в тренажерном зале</p>
+                <div class="price">от 199 BYN/МЕС</div>
+            </div>
+            <div class="trainer-card">
+                <h3>🚀 ЛЕГКИЙ СТАРТ</h3>
+                <p>Абонемент с сопровождением тренера</p>
+                <div class="price">149 BYN/МЕС</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="gallery">
+        <div class="section-title">
+            <h2>Клубы <span>GYM24</span></h2>
+            <p>ПОСМОТРИ И ВЫБЕРИ ПОДХОДЯЩЕЕ МЕСТО ДЛЯ СЕБЯ</p>
+        </div>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="images/gym1.jpg" alt="Немига">
+                <div class="overlay"><h4>НЕМИГА</h4></div>
+            </div>
+            <div class="gallery-item">
+                <img src="images/gym2.jpg" alt="Грушевка">
+                <div class="overlay"><h4>ГРУШЕВКА</h4></div>
+            </div>
+            <div class="gallery-item">
+                <img src="images/gym3.jpg" alt="Пушкинская">
+                <div class="overlay"><h4>ПУШКИНСКАЯ</h4></div>
+            </div>
+            <div class="gallery-item">
+                <img src="images/gym4.jpg" alt="Белая Вежа">
+                <div class="overlay"><h4>БЕЛАЯ ВЕЖА</h4></div>
+            </div>
+            <div class="gallery-item">
+                <img src="images/gym5.jpg" alt="Восток">
+                <div class="overlay"><h4>ВОСТОК</h4></div>
+            </div>
+            <div class="gallery-item">
+                <img src="images/gym6.jpg" alt="Каменная Горка">
+                <div class="overlay"><h4>КАМЕННАЯ ГОРКА</h4></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="reviews">
+        <div class="section-title">
+            <h2>Не Можешь <span>Решиться?</span></h2>
+            <p>ПРОЧИТАЙ ЧЕСТНЫЕ ОТЗЫВЫ РЕАЛЬНЫХ КЛИЕНТОВ</p>
+        </div>
+        <div class="review-grid">
+            <div class="review-item">
+                <div class="score">4.9</div>
+                <div class="stars">★★★★★</div>
+                <p>Оценка 4.9 из 5</p>
+                <p style="color: #ffcc00;">2304 отзывов на Яндексе</p>
+            </div>
+            <div class="review-item">
+                <div class="score">4.8</div>
+                <div class="stars">★★★★★</div>
+                <p>Оценка 4.8 из 5</p>
+                <p style="color: #ffcc00;">1000 отзывов на Google</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="cta-grid">
+            <div class="cta-card">
+                <h3>💼 ХОЧЕШЬ ПРИСОЕДИНИТЬСЯ К КОМАНДЕ GYM24?</h3>
+                <p>Присылай резюме на gym24cv@gmail.com или оставляй заявку</p>
+                <a href="#" class="btn-yellow">ОСТАВИТЬ ЗАЯВКУ</a>
+            </div>
+            <div class="cta-card">
+                <h3>🏢 ИЩЕМ ПЛОЩАДИ</h3>
+                <p>Хотите предложить нам помещение для нового зала? Рассмотрим площади от 1000 м²</p>
+                <a href="#" class="btn-yellow">ОСТАВИТЬ ЗАЯВКУ</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- APP -->
+    <section class="app-section">
+        <h2>СКАЧАЙ <span>ПРИЛОЖЕНИЕ GYM24</span></h2>
+        <p>Быстрая покупка абонемента, оперативные новости и промокоды для пользователей</p>
+        <a href="#" class="btn-yellow" style="padding: 16px 50px; display: inline-block; margin-top: 20px;">📱 СКАЧАТЬ APP</a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="contacts">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>GYM24 EUROPE</h4>
+                <p>Занятия спортом и фитнесом помогают поддерживать привлекательные формы тела и иметь отличное здоровье. Клубы до 1500 м² без очередей. Работаем 24/7.</p>
+            </div>
+            <div class="footer-col">
+                <h4>КОНТАКТЫ</h4>
+                <p>📍 Ул. Уманская, 54, м. Михалово, Минск</p>
+                <p>📞 +375 (29) 322-77-11</p>
+                <p>✉️ gym24mihalova@gmail.com</p>
+                <p>⏰ Время работы: круглосуточно</p>
+            </div>
+            <div class="footer-col">
+                <h4>ИНФОРМАЦИЯ</h4>
+                <a href="#">Способ оплаты</a>
+                <a href="#">Публичный договор</a>
+                <a href="#">Возврат товара</a>
+                <a href="#">Правила посещения</a>
+                <a href="#">Техника безопасности</a>
+            </div>
+            <div class="footer-col">
+                <h4>ЮРИДИЧЕСКАЯ ИНФОРМАЦИЯ</h4>
+                <p>ООО «Сектор Фитнеса»</p>
+                <p>УНП 193706932</p>
+                <p>Республика Беларусь, 220069</p>
+                <p>г. Минск, пр-т Дзержинского, 3б, пом. 6</p>
+                <p>+375 29 322 77 11</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 GYM24 — Европейская Фитнес Сеть. Все права защищены.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
